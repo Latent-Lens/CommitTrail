@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CommitTrail unit test harness</title>
+</head>
+<body>
+<!--
+  Minimal DOM stubs matching index.html's IDs, so app.js's DOM-wiring code
+  runs without throwing. Unit tests exercise the pure functions exposed on
+  window.CommitTrail directly, not these stub elements.
+-->
+<div id="drop-zone" tabindex="0"></div>
+<input type="file" id="folder-input" webkitdirectory directory multiple hidden>
+<form id="url-form">
+  <input type="text" id="repo-url">
+  <button type="submit" id="url-submit">Analyze</button>
+</form>
+<p id="status"></p>
+
+<script src="/app.js"></script>
+<script src="/tests/unit/test_utils.js"></script>
+</body>
+</html>

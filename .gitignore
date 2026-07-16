@@ -1,0 +1,6 @@
+.venv/
+tests/e2e/results/
+tests/test_data/*
+!tests/test_data/.gitkeep
+__pycache__/
+*.pyc

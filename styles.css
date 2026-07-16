@@ -1,0 +1,241 @@
+:root {
+  color-scheme: light;
+
+  --brand-mint: #E2EFDE;
+  --brand-slate: #628395;
+  --brand-peach: #D5A18E;
+
+  --bg: #FCFDFB;
+  --fg: #1A1F21;
+  --muted: #5F6E75;
+  --border: #C8D6C4;
+
+  --surface: #F4F8F2;
+  --surface-strong: #E2EFDE;
+
+  --accent: #94AFBD;
+  --accent-hover: #A8BEC9;
+  --accent-soft: #628395;
+  --accent-bg: #23343D;
+  --accent-fg: #101518;
+
+  --error: #D97A7A;
+  --error-border: #D97A7A;
+  --error-bg: #321D1D;
+
+  --success: #A7BFA3;
+  --success-border: #A7BFA3;
+  --success-bg: #1D2B21;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --bg: #121719;
+    --fg: #EEF3F1;
+    --muted: #A5B0B5;
+    --border: #3C4A50;
+
+    --surface: #1A2226;
+    --surface-strong: #23302A;
+
+    --accent: #94AFBD;
+    --accent-hover: #A8BEC9;
+    --accent-soft: #628395;
+    --accent-bg: #23343D;
+    --accent-fg: #101518;
+
+    --error: #D97A7A;
+    --error-border: #D97A7A;
+    --error-bg: #321D1D;
+
+    --success: #A7BFA3;
+    --success-border: #A7BFA3;
+    --success-bg: #1D2B21;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.page-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  background: var(--surface);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.drop-zone:hover {
+  border-color: var(--accent);
+}
+
+.drop-zone:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.drop-zone.drag-over {
+  border-color: var(--accent);
+  background: var(--error-bg);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+
+.drop-zone-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.drop-zone-primary {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.drop-zone-primary code {
+  background: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.drop-zone-secondary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 1.75rem 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.url-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.url-label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.url-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#repo-url {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.95rem;
+}
+
+#repo-url:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+#url-submit {
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#url-submit:hover {
+  filter: brightness(1.05);
+}
+
+#url-submit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.status {
+  margin: 1.5rem 0 0;
+  min-height: 1.5rem;
+  padding: 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.status.error {
+  color: var(--error);
+  background: var(--error-bg);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+}
+
+.status.success {
+  color: var(--success);
+  background: var(--success-bg);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drop-zone {
+    transition: none;
+  }
+}

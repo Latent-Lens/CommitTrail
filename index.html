@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CommitTrail</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="page-header">
+    <h1>CommitTrail</h1>
+    <p class="tagline">Watch your Git history branch, merge, and occasionally spiral out of control.</p>
+  </header>
+
+  <div
+    id="drop-zone"
+    class="drop-zone"
+    role="button"
+    tabindex="0"
+    aria-label="Drop a .git folder, or a folder containing one, here. Press Enter or click to browse instead."
+  >
+    <svg class="drop-zone-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"
+        fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <p class="drop-zone-primary">Drop a <code>.git</code> folder here</p>
+    <p class="drop-zone-secondary">or a folder that contains one &mdash; or click to browse</p>
+    <input type="file" id="folder-input" webkitdirectory directory multiple hidden aria-hidden="true" tabindex="-1">
+  </div>
+
+  <div class="divider" role="separator" aria-label="or">
+    <span>or</span>
+  </div>
+
+  <form id="url-form" class="url-form">
+    <label for="repo-url" class="url-label">Analyze a public GitHub repository</label>
+    <div class="url-row">
+      <input
+        type="text"
+        id="repo-url"
+        name="repo-url"
+        placeholder="https://github.com/owner/repo"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button type="submit" id="url-submit">Analyze</button>
+    </div>
+  </form>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
